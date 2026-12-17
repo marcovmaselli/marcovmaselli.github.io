@@ -4,15 +4,15 @@ title: Profiles
 ---
 
 <div style="text-align:center; margin-bottom:2rem;">
-  <p style="color:#64748b; font-size:0.95rem;">Scan the QR code or follow the links below to find me on academic and professional networks.</p>
-  <div style="display:inline-block; padding:1rem; background:#fff; border:1px solid #e2e8f0; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,0.06); margin-top:0.5rem;">
+  <p style="color:var(--gray); font-size:0.95rem;">Scan the QR code or follow the links below to find me on academic and professional networks.</p>
+  <div style="display:inline-block; padding:1rem; background:#fff; border:1px solid var(--border); border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,0.06); margin-top:0.5rem;">
     <img
       src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=10&data=https%3A%2F%2Fmarcovmaselli.github.io%2Fprofiles"
       alt="QR code – marcovmaselli.github.io/profiles"
       width="200" height="200"
       style="display:block; border-radius:6px;"
     />
-    <p style="font-size:0.75rem; color:#94a3b8; margin-top:0.6rem; margin-bottom:0;">marcovmaselli.github.io/profiles</p>
+    <p style="font-size:0.75rem; color:var(--gray); margin-top:0.6rem; margin-bottom:0;">marcovmaselli.github.io/profiles</p>
   </div>
 </div>
 
@@ -88,8 +88,8 @@ title: Profiles
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.2rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--sand);
+  border: 1px solid var(--border);
   border-radius: 10px;
   text-decoration: none;
   transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
@@ -98,7 +98,7 @@ title: Profiles
 .profile-card:hover {
   box-shadow: 0 4px 16px rgba(0,0,0,0.09);
   transform: translateY(-2px);
-  border-color: var(--teal);
+  border-color: var(--accent);
   text-decoration: none;
 }
 .profile-icon {
@@ -107,6 +107,6 @@ title: Profiles
   font-size: 2.1rem; line-height: 1;
   flex-shrink: 0;
 }
-.profile-name { font-weight: 600; font-size: 0.95rem; color: #0f172a; }
-.profile-id   { font-size: 0.8rem; color: #64748b; margin-top: 0.1rem; }
+.profile-name { font-weight: 600; font-size: 0.95rem; color: var(--navy); }
+.profile-id   { font-size: 0.8rem; color: var(--gray); margin-top: 0.1rem; }
 </style>

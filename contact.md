@@ -11,7 +11,7 @@ title: Contact
   <div class="contact-row">
     <i class="contact-icon fas fa-building-columns" aria-hidden="true"></i>
     <a href="mailto:marcovincenzo.maselli@unifi.it">marcovincenzo.maselli@unifi.it</a>
-    <span style="font-size:0.82rem; color:#64748b;">(institutional)</span>
+    <span style="font-size:0.82rem; color:var(--gray);">(institutional)</span>
   </div>
 </div>
 
@@ -44,7 +44,7 @@ title: Contact
   display: block;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--navy);
   margin-bottom: 0.4rem;
 }
 .form-group input,
@@ -53,17 +53,17 @@ title: Contact
   padding: 0.65rem 0.9rem;
   font-family: 'Inter', sans-serif;
   font-size: 0.92rem;
-  color: #1e293b;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  color: var(--text);
+  background: var(--sand);
+  border: 1px solid var(--border);
   border-radius: 8px;
   transition: border-color 0.2s, box-shadow 0.2s;
   outline: none;
 }
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(13,148,136,0.12);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(133,206,209,0.45);
   background: #fff;
 }
 .form-group textarea { resize: vertical; }

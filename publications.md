@@ -21,7 +21,7 @@ title: Publications
   padding: 1.4rem 1.6rem;
   margin-bottom: 1rem;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 10px;
   transition: box-shadow 0.2s, transform 0.2s;
   font-size: 0.95rem;
@@ -33,16 +33,16 @@ title: Publications
 }
 .bibbase_paper .title {
   font-weight: 600;
-  color: #0f172a;
+  color: var(--navy);
   font-size: 1rem;
 }
 .bibbase_paper .author {
-  color: #334155;
+  color: var(--text);
 }
 .bibbase_paper .author b,
 .bibbase_paper .author strong {
-  color: #0f172a;
+  color: var(--navy);
 }
-.bibbase_year { color: var(--teal); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.bibbase_year { color: var(--accent); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
 #bibbase_header { display: none; }
 </style>
