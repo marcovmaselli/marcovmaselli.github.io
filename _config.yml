@@ -1,6 +1,6 @@
 title: "Marco Vincenzo Maselli"
 author: "Marco Vincenzo Maselli"
-description: "Biomedical Engineer and PhD Student in Social Robotics and Cognitive-Motor Assessment"
+description: "Biomedical Engineer and PhD Candidate in Social Robotics and Cognitive-Motor Assessment"
 url: "https://marcovmaselli.github.io"
 lang: en
 theme: jekyll-theme-minimal
@@ -10,8 +10,14 @@ markdown: kramdown
 plugins:
   - jekyll-seo-tag
 
-# Used by jekyll-seo-tag for link previews (LinkedIn, X, Slack, ...)
-image: /assets/img/profile.jpg
+# Link-preview image (LinkedIn, X, Slack, ...). jekyll-seo-tag only reads it
+# from the page front matter, so it is set as a default for every page.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/profile.jpg
+
 social:
   name: "Marco Vincenzo Maselli"
   links:

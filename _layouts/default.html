@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
   {% seo title=false %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,9 +15,9 @@
 
     :root {
       --navy:        #0f172a;
-      --teal:        #0d9488;
+      --teal:        #0f766e;
       --teal-light:  #ccfbf1;
-      --amber:       #d97706;
+      --amber:       #b45309;
       --amber-light: #fef3c7;
       --gray:        #64748b;
       --light:       #f8fafc;
@@ -77,7 +77,7 @@
     .hero {
       background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 60%, #0f4c5c 100%);
       color: white;
-      padding: 5rem 2rem 4rem;
+      padding: 3.5rem 2rem 3rem;
       text-align: center;
     }
     .hero-avatar {
@@ -109,29 +109,18 @@
     }
     .hero .subtitle {
       font-size: 1.05rem;
-      color: #94a3b8;
-      margin-bottom: 2rem;
-      font-weight: 300;
-    }
-    .hero-badges { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
-    .hero-bio {
-      font-size: 0.95rem;
-      color: #94a3b8;
-      max-width: 540px;
-      margin: 1.4rem auto 0;
-      line-height: 1.75;
-      font-weight: 300;
-    }
-    .badge {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #e2e8f0;
-      padding: 0.3rem 0.9rem;
-      border-radius: 20px;
-      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 0;
       font-weight: 400;
     }
-
+    .hero-bio {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 1.2rem auto 0;
+      line-height: 1.75;
+      text-wrap: balance;
+    }
     .hero-cv-link {
       display: inline-flex;
       align-items: center;
@@ -152,11 +141,12 @@
     .page-header {
       background: var(--light);
       border-bottom: 1px solid var(--border);
-      padding: 2.5rem 2rem 2rem;
+      padding: 2.5rem 0 2rem;
     }
     .page-header h1 {
       max-width: 860px;
       margin: 0 auto;
+      padding: 0 2rem;
       font-family: 'Playfair Display', serif;
       font-size: 2rem;
       color: var(--navy);
@@ -185,6 +175,7 @@
     li { margin-bottom: 0.3rem; color: #334155; }
     strong { color: var(--navy); font-weight: 600; }
     em { color: var(--gray); }
+    main > h2:first-child { margin-top: 0; }
     hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
 
     /* ── CARDS ── */
@@ -198,6 +189,22 @@
       transition: box-shadow 0.2s, transform 0.2s;
     }
     .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); transform: translateY(-2px); }
+
+    .card h3 { margin-top: 0; }
+    .card .skills-list { margin-bottom: 0; }
+    .card-papers { font-size: 0.9rem; margin-bottom: 0.75rem; }
+
+    /* ── NEWS ── */
+    .news-list { list-style: none; padding: 0; }
+    .news-list li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; margin-bottom: 0.75rem; }
+    .news-date { color: var(--teal); font-weight: 600; font-size: 0.85rem; line-height: 1.9; }
+
+    /* ── SELECTED PUBLICATIONS ── */
+    .pub-item { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+    .pub-item + p { margin-top: 1rem; }
+    .pub-title { font-weight: 600; color: var(--navy); line-height: 1.5; }
+    .pub-authors { font-size: 0.9rem; color: #334155; margin-top: 0.25rem; }
+    .pub-venue { font-size: 0.9rem; color: var(--gray); font-style: italic; }
 
     /* ── INTERESTS GRID ── */
     .interests-grid {
@@ -233,6 +240,16 @@
     }
     .social-link:hover { background: var(--teal-light); border-color: var(--teal); text-decoration: none; }
 
+    /* ── ICON LINKS (logos, no boxes) ── */
+    .icon-links { display: flex; gap: 2.25rem; flex-wrap: wrap; margin: 1.5rem 0; }
+    .icon-link {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      font-size: 0.82rem; font-weight: 500; color: var(--gray);
+      transition: color 0.2s, transform 0.2s;
+    }
+    .icon-link i { font-size: 2.1rem; line-height: 1; color: var(--navy); }
+    .icon-link:hover { color: var(--navy); text-decoration: none; transform: translateY(-2px); }
+
     /* ── TIMELINE (CV) ── */
     .timeline { position: relative; padding-left: 1.5rem; }
     .timeline::before {
@@ -256,6 +273,13 @@
     }
     .timeline-title { font-weight: 600; color: var(--navy); font-family: 'Inter', sans-serif; }
     .timeline-sub { font-size: 0.9rem; color: var(--gray); margin-bottom: 0.4rem; }
+
+    .timeline-desc { font-size: 0.92rem; margin-bottom: 0.2rem; }
+
+    /* ── EXPERTISE (CV) ── */
+    .expertise { display: grid; grid-template-columns: 13rem 1fr; gap: 0.6rem 1.5rem; font-size: 0.92rem; }
+    .expertise dt { font-weight: 600; color: var(--navy); }
+    .expertise dd { color: #334155; }
 
     /* ── SKILLS ── */
     .skills-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 1.5rem; }
@@ -284,7 +308,6 @@
     /* ── AWARD (timeline highlight) ── */
     .timeline-item--award::before { background: var(--amber); box-shadow: 0 0 0 2px var(--amber); }
     .timeline-item--award .timeline-title { font-size: 1.08rem; }
-    .award-note { font-size: 0.9rem; color: var(--gray); margin-bottom: 0; }
 
     /* ── CV DOWNLOAD BUTTON ── */
     .cv-download-btn {
@@ -300,7 +323,7 @@
       text-decoration: none;
       transition: background 0.2s;
     }
-    .cv-download-btn:hover { background: #0f766e; text-decoration: none; color: white; }
+    .cv-download-btn:hover { background: #115e59; text-decoration: none; color: white; }
 
     /* ── CONTACT ── */
     .contact-card {
@@ -309,8 +332,8 @@
       padding: 2rem;
       margin-bottom: 2rem;
     }
-    .contact-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; font-size: 0.95rem; }
-    .contact-icon { font-size: 1.1rem; }
+    .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.75rem; margin-bottom: 0.75rem; font-size: 0.95rem; }
+    .contact-icon { font-size: 1rem; width: 1.25rem; text-align: center; color: var(--gray); }
 
     /* ── VISITOR COUNTER ── */
     .visitor-banner {
@@ -383,7 +406,7 @@
     }
     .footer-copy {
       font-size: 0.78rem;
-      color: #64748b;
+      color: #94a3b8;
       margin-top: 0.5rem;
     }
 
@@ -412,8 +435,14 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 640px) {
-      .hero h1 { font-size: 1.9rem; }
+      .hero h1 { font-size: 1.7rem; }
       main { padding: 2rem 1.2rem 4rem; }
+      .nav-inner, .page-header h1 { padding-left: 1.2rem; padding-right: 1.2rem; }
+      .contact-card { padding: 1.5rem 1.2rem; }
+      .icon-links { gap: 1.5rem; }
+      .news-list li { grid-template-columns: 1fr; gap: 0; }
+      .expertise { grid-template-columns: 1fr; gap: 0; }
+      .expertise dd { margin-bottom: 0.75rem; }
       .nav-toggle { display: flex; }
       .nav-links {
         display: none;
@@ -438,12 +467,13 @@
 <nav>
   <div class="nav-inner">
     <a class="nav-brand" href="{{ '/' | relative_url }}">Marco Vincenzo Maselli</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="nav-links">
+      {% assign current = page.url | remove: ".html" %}
       {% for item in site.navigation %}
-        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="active"{% endif %}>{{ item.title }}</a>
+        <a href="{{ item.url | relative_url }}"{% if current == item.url %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
     </div>
   </div>
@@ -455,13 +485,7 @@
     <img src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="Marco Vincenzo Maselli" onerror="this.style.display='none';this.parentElement.insertAdjacentText('beforeend','MM')">
   </div>
   <h1>Marco Vincenzo Maselli</h1>
-  <p class="subtitle">Biomedical Engineer &nbsp;·&nbsp; PhD Student &nbsp;·&nbsp; University of Florence</p>
-  <div class="hero-badges">
-    <span class="badge">Social Robotics</span>
-    <span class="badge">Human–Robot Interaction</span>
-    <span class="badge">Neuromorphic Computing</span>
-    <span class="badge">Machine Learning</span>
-  </div>
+  <p class="subtitle">Biomedical&nbsp;Engineer&nbsp;&nbsp;·&ensp;PhD&nbsp;Candidate&nbsp;&nbsp;·&ensp;University&nbsp;of&nbsp;Florence</p>
   <p class="hero-bio">I study how people interact with robots, and what those interactions reveal about cognition and motor control. My work spans experimental HRI, neuromorphic signal processing, and the design of clinical assessment tools.</p>
   <div style="margin-top:1.5rem;">
     <a href="{{ '/assets/CV_MM.pdf' | relative_url }}" class="hero-cv-link" target="_blank"
@@ -503,12 +527,14 @@
   const toggle = document.getElementById('nav-toggle');
   const links  = document.getElementById('nav-links');
   toggle.addEventListener('click', () => {
-    toggle.classList.toggle('open');
-    links.classList.toggle('open');
+    const open = links.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
   });
   links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     toggle.classList.remove('open');
     links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
   }));
 </script>
 

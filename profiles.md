@@ -21,7 +21,7 @@ title: Profiles
 <div class="profile-grid">
 
   <a class="profile-card" href="https://orcid.org/0009-0004-0893-6513" target="_blank" rel="noopener">
-    <div class="profile-icon" style="background:#a6ce39; color:#fff;">iD</div>
+    <div class="profile-icon" style="color:#a6ce39;"><i class="ai ai-orcid" aria-hidden="true"></i></div>
     <div>
       <div class="profile-name">ORCID</div>
       <div class="profile-id">0009-0004-0893-6513</div>
@@ -29,7 +29,7 @@ title: Profiles
   </a>
 
   <a class="profile-card" href="https://scholar.google.com/citations?user=GdpGVaUAAAAJ" target="_blank" rel="noopener">
-    <div class="profile-icon" style="background:#4285f4; color:#fff;">G</div>
+    <div class="profile-icon" style="color:#4285f4;"><i class="ai ai-google-scholar" aria-hidden="true"></i></div>
     <div>
       <div class="profile-name">Google Scholar</div>
       <div class="profile-id">Marco V. Maselli</div>
@@ -37,7 +37,7 @@ title: Profiles
   </a>
 
   <a class="profile-card" href="https://www.scopus.com/authid/detail.uri?authorId=59852384000" target="_blank" rel="noopener">
-    <div class="profile-icon" style="background:#e9711c; color:#fff;">S</div>
+    <div class="profile-icon" style="color:#e9711c;"><i class="ai ai-scopus" aria-hidden="true"></i></div>
     <div>
       <div class="profile-name">Scopus</div>
       <div class="profile-id">Author ID 59852384000</div>
@@ -45,7 +45,7 @@ title: Profiles
   </a>
 
   <a class="profile-card" href="https://www.researchgate.net/profile/Marco-Vincenzo-Maselli" target="_blank" rel="noopener">
-    <div class="profile-icon" style="background:#00d0af; color:#fff;">RG</div>
+    <div class="profile-icon" style="color:#00d0af;"><i class="ai ai-researchgate" aria-hidden="true"></i></div>
     <div>
       <div class="profile-name">ResearchGate</div>
       <div class="profile-id">Marco Vincenzo Maselli</div>
@@ -59,7 +59,7 @@ title: Profiles
 <div class="profile-grid">
 
   <a class="profile-card" href="https://www.linkedin.com/in/mv-maselli/" target="_blank" rel="noopener">
-    <div class="profile-icon" style="background:#0a66c2; color:#fff;">in</div>
+    <div class="profile-icon" style="color:#0a66c2;"><i class="fab fa-linkedin" aria-hidden="true"></i></div>
     <div>
       <div class="profile-name">LinkedIn</div>
       <div class="profile-id">mv-maselli</div>
@@ -67,7 +67,7 @@ title: Profiles
   </a>
 
   <a class="profile-card" href="https://github.com/marcovmaselli" target="_blank" rel="noopener">
-    <div class="profile-icon" style="background:#24292e; color:#fff;">⚙</div>
+    <div class="profile-icon" style="color:#24292e;"><i class="fab fa-github" aria-hidden="true"></i></div>
     <div>
       <div class="profile-name">GitHub</div>
       <div class="profile-id">marcovmaselli</div>
@@ -98,14 +98,13 @@ title: Profiles
 .profile-card:hover {
   box-shadow: 0 4px 16px rgba(0,0,0,0.09);
   transform: translateY(-2px);
-  border-color: #0d9488;
+  border-color: var(--teal);
   text-decoration: none;
 }
 .profile-icon {
   width: 44px; height: 44px;
-  border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 0.9rem;
+  font-size: 2.1rem; line-height: 1;
   flex-shrink: 0;
 }
 .profile-name { font-weight: 600; font-size: 0.95rem; color: #0f172a; }

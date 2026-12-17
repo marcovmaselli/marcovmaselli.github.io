@@ -43,6 +43,6 @@ title: Publications
 .bibbase_paper .author strong {
   color: #0f172a;
 }
-.bibbase_year { color: #0d9488; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.bibbase_year { color: var(--teal); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
 #bibbase_header { display: none; }
 </style>

@@ -5,11 +5,11 @@ title: Contact
 
 <div class="contact-card">
   <div class="contact-row">
-    <span class="contact-icon">✉</span>
+    <i class="contact-icon fas fa-envelope" aria-hidden="true"></i>
     <a href="mailto:marcovmaselli@gmail.com">marcovmaselli@gmail.com</a>
   </div>
   <div class="contact-row">
-    <span class="contact-icon">🏛</span>
+    <i class="contact-icon fas fa-building-columns" aria-hidden="true"></i>
     <a href="mailto:marcovincenzo.maselli@unifi.it">marcovincenzo.maselli@unifi.it</a>
     <span style="font-size:0.82rem; color:#64748b;">(institutional)</span>
   </div>
@@ -17,12 +17,7 @@ title: Contact
 
 ## Profiles
 
-<div class="social-links">
-  <a class="social-link" href="https://github.com/marcovmaselli"><i class="fab fa-github"></i> GitHub</a>
-  <a class="social-link" href="https://www.linkedin.com/in/mv-maselli/"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
-  <a class="social-link" href="https://orcid.org/0009-0004-0893-6513"><i class="ai ai-orcid"></i> ORCID</a>
-  <a class="social-link" href="https://scholar.google.com/citations?user=GdpGVaUAAAAJ"><i class="ai ai-google-scholar"></i> Google Scholar</a>
-</div>
+{% include icon-links.html %}
 
 ## Send a message
 
@@ -67,7 +62,7 @@ title: Contact
 }
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #0d9488;
+  border-color: var(--teal);
   box-shadow: 0 0 0 3px rgba(13,148,136,0.12);
   background: #fff;
 }
